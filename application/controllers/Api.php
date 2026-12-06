@@ -463,7 +463,7 @@ function register($email,$first_name,$last_name,$password,$contact_no,$gid){
 			exit('Registration is closed by administrator');
 		}
 $email=urldecode($email);
-$query=$this->db->query("select * from savsoft_users where email='$email' ");
+$query=$this->db->query("select * from savsoft_users where email=? ", array($email));
 if($query->num_rows() >= 1){
 exit('Email address already exist');
 }
